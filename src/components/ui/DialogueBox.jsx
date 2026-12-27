@@ -32,7 +32,7 @@ export default function DialogueBox({ onReplay }) {
   if (phase !== 'entered' || !dialogueOpen || !activeDialogue) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-5 z-20 flex justify-center px-4">
       <div className="pointer-events-auto glass-panel w-full max-w-xl rounded-3xl px-5 py-4 sm:px-6 sm:py-4.5 animate-fade-up">
         <div className="flex items-start gap-3.5">
           {/* Cute Tani avatar chip */}

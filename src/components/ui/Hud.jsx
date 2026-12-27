@@ -15,6 +15,7 @@ export default function Hud() {
   const jumpToSection = useStore((s) => s.jumpToSection);
   const sectionNotice = useStore((s) => s.sectionNotice);
   const clearSectionNotice = useStore((s) => s.clearSectionNotice);
+  const dialogueOpen = useStore((s) => s.dialogueOpen);
 
   // Auto-dismiss subtle quick-jump status pill after 3 seconds
   useEffect(() => {
@@ -108,16 +109,18 @@ export default function Hud() {
         </div>
       )}
 
-      {/* Subtle desktop controls hint (bottom-left) */}
-      <div className="hidden md:flex items-center gap-2 self-start glass-pill rounded-full px-3.5 py-1.5 text-[11px] font-medium text-[#4c4380]/85">
-        <span>WASD / Arrows</span>
-        <span className="opacity-45">•</span>
-        <span>Drag to Orbit</span>
-        <span className="opacity-45">•</span>
-        <span>Scroll to Zoom</span>
-        <span className="opacity-45">•</span>
-        <span>Click Tani</span>
-      </div>
+      {/* Subtle desktop controls hint (hidden while dialogue is open to prevent overlap) */}
+      {!dialogueOpen && (
+        <div className="hidden md:flex items-center gap-2 self-start glass-pill rounded-full px-3.5 py-1.5 text-[11px] font-medium text-[#4c4380]/85">
+          <span>WASD / Arrows</span>
+          <span className="opacity-45">•</span>
+          <span>Drag to Orbit</span>
+          <span className="opacity-45">•</span>
+          <span>Scroll to Zoom</span>
+          <span className="opacity-45">•</span>
+          <span>Click Tani</span>
+        </div>
+      )}
 
       {/* Recruiter Quick-Jump Navigation Drawer */}
       {navOpen && (

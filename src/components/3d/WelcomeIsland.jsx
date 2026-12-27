@@ -244,9 +244,9 @@ function CentralPortal() {
         />
       </mesh>
 
-      {/* Orbiting glowing halo rings */}
-      <mesh ref={ring1Ref} position={[0, 1.92, 0.08]}>
-        <torusGeometry args={[1.55, 0.025, 10, 48]} />
+      {/* Orbiting glowing halo rings framing the portal arch cleanly */}
+      <mesh ref={ring1Ref} position={[0, 1.98, 0.25]}>
+        <torusGeometry args={[1.56, 0.024, 10, 56]} />
         <meshStandardMaterial
           color="#9ef0ff"
           emissive="#7ae7ff"
@@ -254,8 +254,8 @@ function CentralPortal() {
           toneMapped={false}
         />
       </mesh>
-      <mesh ref={ring2Ref} position={[0, 1.92, -0.06]} rotation={[0.22, 0.18, 0]}>
-        <torusGeometry args={[1.76, 0.018, 10, 48]} />
+      <mesh ref={ring2Ref} position={[0, 1.98, -0.24]} rotation={[0.08, 0.06, 0]}>
+        <torusGeometry args={[1.66, 0.018, 10, 56]} />
         <meshStandardMaterial
           color="#f7b6ff"
           emissive="#e494ff"
