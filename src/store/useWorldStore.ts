@@ -8,7 +8,7 @@ import type {
   TaniAnimationState,
   Vec3,
 } from '../types/world';
-import { OPENING_SEQUENCE } from '../data/dialogueData';
+import { DIALOGUE_LIBRARY, OPENING_SEQUENCE } from '../data/dialogueData';
 import { ISLANDS } from '../data/portfolioData';
 
 interface CameraJump {
@@ -213,12 +213,23 @@ export const useWorldStore = create<WorldStore>((set, get) => ({
     const island = ISLANDS[id];
     const [cx, cy, cz] = island.center;
     const spawnOffsetZ = id === 'projects' ? 3.2 : id === 'contact' ? -2.4 : 2.3;
+    const dlgKey = id === 'career' ? 'experience' : id;
+    const matchingDialogue = id !== 'welcome' ? DIALOGUE_LIBRARY[dlgKey] : null;
     set((s) => ({
       activeIsland: id,
       taniGuideIsland: id,
       navOpen: false,
       settingsOpen: false,
       modal: openPanel && id !== 'welcome' ? { type: id } : s.modal,
+      ...(matchingDialogue && s.dialogueOpen
+        ? {
+            dialogueQueue: [matchingDialogue],
+            dialogueIndex: 0,
+            activeDialogue: matchingDialogue,
+            dialogueNonce: s.dialogueNonce + 1,
+            taniState: matchingDialogue.animation,
+          }
+        : {}),
       islandToast: { label: island.label, subtitle: island.subtitle, nonce: Date.now() },
       teleportTarget: [cx, cy + 0.68, cz + spawnOffsetZ],
       cameraJump: {

@@ -14,11 +14,16 @@ interface PortfolioIslandsProps {
 }
 
 function IslandSign({ text, color, y = 3.25 }: { text: string; color: string; y?: number }) {
+  const showLabels = useWorldStore(
+    (s) => s.phase === 'entered' && !s.modal && !s.navOpen && !s.settingsOpen
+  );
+  if (!showLabels) return null;
+
   return (
-    <Html position={[0, y, 0]} center distanceFactor={16} style={{ pointerEvents: 'none' }}>
+    <Html position={[0, y, 0]} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
       <div
         className="px-2.5 py-1 rounded-full text-[11px] font-display font-semibold whitespace-nowrap shadow-sm border border-white/80"
-        style={{ background: 'rgba(255,255,255,0.72)', color: '#352f61', backdropFilter: 'blur(8px)' }}
+        style={{ background: 'rgba(255,255,255,0.78)', color: '#352f61', backdropFilter: 'blur(8px)' }}
       >
         <span
           className="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle"
@@ -83,7 +88,7 @@ function FloatingSkillOrb({
         />
       </mesh>
       {hovered && (
-        <Html position={[position[0], position[1] + 0.72, position[2]]} center style={{ pointerEvents: 'none' }}>
+        <Html position={[position[0], position[1] + 0.72, position[2]]} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
           <div className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/90 text-[#352f61] whitespace-nowrap shadow">
             {skill.name}
           </div>
@@ -108,6 +113,14 @@ function ProjectCard3D({
 }) {
   const ref = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
+  const showCardLabel = useWorldStore(
+    (s) =>
+      s.phase === 'entered' &&
+      !s.modal &&
+      !s.navOpen &&
+      !s.settingsOpen &&
+      (s.activeIsland === 'projects' || hovered)
+  );
 
   useFrame(({ clock }) => {
     if (!ref.current) return;
@@ -158,16 +171,18 @@ function ProjectCard3D({
           toneMapped={false}
         />
       </mesh>
-      <Html position={[0, -0.04, 0.1]} center distanceFactor={11} style={{ pointerEvents: 'none' }}>
-        <div className="w-28 text-center px-1">
-          <div className="font-display text-[10px] leading-tight font-semibold text-[#31295c]">
-            {project.title.length > 34 ? `${project.title.slice(0, 32)}…` : project.title}
+      {showCardLabel && (
+        <Html position={[0, -0.04, 0.1]} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+          <div className="w-28 text-center px-1">
+            <div className="font-display text-[10px] leading-tight font-semibold text-[#31295c]">
+              {project.title.length > 34 ? `${project.title.slice(0, 32)}…` : project.title}
+            </div>
+            <div className="mt-1 inline-block text-[8px] font-medium px-1.5 py-0.5 rounded-full bg-white/85 text-[#5e52a0] shadow-sm">
+              Click to inspect
+            </div>
           </div>
-          <div className="mt-1 inline-block text-[8px] font-medium px-1.5 py-0.5 rounded-full bg-white/80 text-[#5e52a0]">
-            Click to inspect
-          </div>
-        </div>
-      </Html>
+        </Html>
+      )}
     </group>
   );
 }
