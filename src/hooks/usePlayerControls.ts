@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Tracks WASD and Arrow key movement state for smooth frame-rate-independent
- * character/camera movement without triggering React re-renders.
- */
+export interface MovementKeys {
+  forward: boolean;
+  backward: boolean;
+  left: boolean;
+  right: boolean;
+}
+
 export function usePlayerControls() {
-  const keysRef = useRef({
+  const keysRef = useRef<MovementKeys>({
     forward: false,
     backward: false,
     left: false,
@@ -13,7 +16,7 @@ export function usePlayerControls() {
   });
 
   useEffect(() => {
-    const updateKey = (code, pressed) => {
+    const updateKey = (code: string, pressed: boolean) => {
       switch (code) {
         case 'KeyW':
         case 'ArrowUp':
@@ -36,15 +39,11 @@ export function usePlayerControls() {
       }
     };
 
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       updateKey(e.code, true);
     };
-
-    const onKeyUp = (e) => {
-      updateKey(e.code, false);
-    };
-
+    const onKeyUp = (e: KeyboardEvent) => updateKey(e.code, false);
     const onBlur = () => {
       keysRef.current.forward = false;
       keysRef.current.backward = false;

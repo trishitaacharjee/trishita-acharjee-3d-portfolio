@@ -1,11 +1,12 @@
 {
   "name": "trishita-acharjee-3d-portfolio",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,8 +21,13 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.14",
+    "@types/howler": "^2.2.12",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.0.14",
+    "typescript": "^5.7.3",
     "vite": "^6.2.0"
   }
 }
